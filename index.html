@@ -442,6 +442,7 @@ for(var i=0;i<60;i++)P.push({x:Math.random()*W,y:Math.random()*H,v:.3+Math.rando
 <style>#ask[hidden]{display:none!important}</style>
 <script>
 (function(){
+if("serviceWorker"in navigator)navigator.serviceWorker.getRegistration("./push/").then(function(r){if(r)r.update()}).catch(function(){});
 var K="k_ntask2",box=document.getElementById("ask");
 if(!("serviceWorker"in navigator&&"PushManager"in window&&"Notification"in window))return;
 try{if(sessionStorage.getItem(K))return}catch(e){}
